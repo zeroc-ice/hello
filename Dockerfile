@@ -1,4 +1,4 @@
-FROM debian:13 AS base
+FROM debian:13@sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2 AS base
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
@@ -6,7 +6,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
-# Install the Ice nightly repo and Ice for C++ runtime.
+# Install the Ice repo and Ice for C++ runtime.
 RUN curl -L "https://download.zeroc.com/ice/3.8/debian13/ice-repo-3.8_1.0_all.deb" -o ice-repo.deb \
     && dpkg -i ice-repo.deb \
     && rm ice-repo.deb \
